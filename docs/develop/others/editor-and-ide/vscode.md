@@ -48,13 +48,54 @@ code --install-extension </path/to/xxx.vsix>
 
 ### Remote SSH
 
-Remote SSH 插件允许 VSCode 通过 SSH 协议操作远程服务器，同时提供了 VSCode 的全部功能。
+Remote SSH 插件允许 VSCode 通过 SSH 协议操作远程服务器，同时提供了 VSCode 的全部功能。无感化服务器项目与本地项目的维护体验。
 
-其原理时在远程服务器上安装并启动 VSCode Server 程序。对于小内存服务器，可以在结束连接时主动关闭 Server 端进程，减少内存占用。Ctrl + Shift + P 调起控制面板，然后输入 `Remote-SSH: Kill VS Code Server on Host...`，之后选择对应的 SSH 主机即可：
+其原理是在远程服务器上安装并启动 VSCode Server 程序。对于小内存服务器，可以在结束连接时主动关闭 Server 端进程，减少内存占用。Ctrl + Shift + P 调起控制面板，然后输入 `Remote-SSH: Kill VS Code Server on Host...`，之后选择对应的 SSH 主机即可：
 
 ![Kill VSCode Server 命令](https://cdn.dwj601.cn/images/2026-1026-230021-1c24f7ed.png)
 
-### LaTeX
+> [!note] 服务器网络受限场景
+>
+> 部分情况下，服务器没有合适的网络环境，可以利用本机网络无感化开发。基本原理就是利用 SSH 将本地网络反代到服务器，后续服务器上的所有网络请求都会自动路由到本地网络。
+>
+> **第一步：使用本机下载 VSCode Server 并通过 SSH 传输到服务器**。在本地 VSCode 配置文件中设置：
+>
+> ```json
+> {
+>     "remote.SSH.localServerDownload": "always",
+> }
+> ```
+>
+> 配置好后，本地会先下载一份 VSCode Server 然后通过 SSH 协议传输到服务器。再次连接即可正常使用 Remote SSH。
+>
+> **第二步：本地启动 SSH 反代进程**。本地开启终端并运行：
+>
+> ```bash
+> ssh \
+>   -i ~/.ssh/<private_key> \
+>   -N \
+>   -o ExitOnForwardFailure=yes \
+>   -o ServerAliveInterval=30 \
+>   -o ServerAliveCountMax=3 \
+>   -R 127.0.0.1:<remote_proxy_port>:127.0.0.1:<local_proxy_port> \
+>   -p 22 \
+>   <username>@${Server IP or Server domain}
+> ```
+>
+> 此后服务器进程就可以走代理端口，从而直接使用本机网络。
+>
+> **第三步：服务器的 VSCode 配置代理端口**。在服务器 VSCode 配置文件中设置：
+>
+> ```json
+> {
+>     "http.useLocalProxyConfiguration": false,
+>     "http.proxy": "http://127.0.0.1:<remote_proxy_port>",
+> }
+> ```
+>
+> 此后服务器所有 VSCode 功能均可正常使用。
+
+### LaTeX WorkShop
 
 以 Ubuntu 为例。首先安装 Tex 编译器：
 
@@ -66,7 +107,9 @@ sudo apt install texlive-full -y
 
 之后就可以按照 LaTeX 工程，在本地编写 tex 并编译预览了。
 
-## 代码跳转
+## VSCode 使用
+
+### 代码跳转
 
 在阅读较大的工程代码库时，我们不可避免地需要在各个函数、文件之间跳转，合理使用跳转快捷键可以保持思维的连贯性，从而加快我们对陌生代码的理解。
 
