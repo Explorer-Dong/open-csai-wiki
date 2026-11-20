@@ -594,6 +594,10 @@ sections = { "首页" = [
 ], "参与贡献" = [
   "contributing.md"
 ] }
+[project.plugins.git-revision-date-localized]
+type = "timeago"
+timezone = "Asia/Singapore"
+enable_creation_date = true
 
 # ==============================
 # Markdown Extension
