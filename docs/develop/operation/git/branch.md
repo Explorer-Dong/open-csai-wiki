@@ -82,6 +82,7 @@ git rebase main
 
 # 等价写法
 git rebase main feature
+# 之后会保持在 feature 分支
 ```
 
 在部分情况下，我们需要整理提交历史（例如合并、修改、删除提交等），此时就可以用上 Git 的「交互式变基」功能。
@@ -91,7 +92,7 @@ git rebase main feature
 git rebase -i HEAD~3
 
 # 修改从某个提交开始的所有提交
-git rebase -i <commit-hash>
+git rebase -i <commit_hash>
 ```
 
 进入交互式界面后，你会看到类似以下的文本内容：
@@ -152,18 +153,6 @@ A---B---C---S       main
 git merge --squash <branch_name>
 git commit -m "comment"
 ```
-
-> [!tip]
->
-> 分支合并的方向规范。从工程上来说，分支合并的方向也是有要求的，例如：
->
-> | 源分支     | 目标分支 | 图示                            |
-> | :--------- | :------- | :------------------------------ |
-> | 发布分支   | 主干分支 | release/* $\rightarrow$ main    |
-> | 热修复分支 | 主干分支 | hotfix/* $\rightarrow$ main     |
-> | 功能分支   | 开发分支 | feature/* $\rightarrow$ develop |
-> | 发布分支   | 开发分支 | release/* $\rightarrow$ develop |
-> | 热修复分支 | 开发分支 | hotfix/* $\rightarrow$ develop  |
 
 ## 分支冲突
 

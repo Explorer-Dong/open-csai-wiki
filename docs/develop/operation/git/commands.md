@@ -244,8 +244,8 @@ git push --set-upstream <remote_name> <branch_name>
 # 仓库区到云服务器（已配置默认推送地址后）
 git push
 
-# 强制覆盖推送（--force 可简写为 -f）
-git push --force <remote_name> <branch_name>
+# 强制覆盖推送（改变结点的状态就需要强制更新）
+git push { --force | -f } <remote_name> <branch_name>
 
 # 一次性推送所有分支
 git push --all <remote_name>
@@ -288,16 +288,6 @@ git branch <branch_name>
 # 远程同步
 git push <remote_name> <branch_name>
 ```
-
-规范的分支命名可以让开发效率更高，例如：
-
-| 分支类型   | 分支名匹配规则 | 描述                                         |
-| :--------- | :------------- | :------------------------------------------- |
-| 主干分支   | main           | 与仓库的默认分支保持一致                     |
-| 开发分支   | develop        | 平时开发用的核心分支，含有不稳定但最新的特性 |
-| 功能分支   | feature/*      | 一般一个事项对应一个功能分支                 |
-| 发布分支   | release/*      | 一般一次新版本发布对应一个发布分支           |
-| 热修复分支 | hotfix/*       | 从主干分支拉出，用于线上版本的 Bug 修复      |
 
 ### 合并分支
 
