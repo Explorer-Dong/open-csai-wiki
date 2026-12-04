@@ -6,41 +6,57 @@ title: 大模型专栏简介
 >
 > 我们塑造了工具，而后工具又塑造了我们。
 
-本专栏从底层运行环境开始，依次介绍模型如何构建、如何提供服务，以及如何组成面向用户的应用。欢迎通过评论或贡献补充内容🤗。
+本专栏围绕「数据、架构、训练、推理、应用、其他」六个部分系统介绍大语言模型与相关工程实践。如果你刚接触大模型，推荐优先阅读 [快速开始](./quick-start.md)。欢迎评论与贡献🤗。
 
 <div class="grid cards" markdown>
 
--   :lucide-server-cog:{ .lg .middle } 基础设施
+-   :lucide-database:{ .lg .middle } 数据
 
     ---
 
-    计算硬件、网络互联、存储、AI 软件栈、集群环境、模型与数据设施，以及基础设施安全。
+    大模型的训练与评测数据。
 
-    [:octicons-arrow-right-24: 开始阅读](./infrastructure/index.md)
+    [:octicons-arrow-right-24: 开始阅读](./data/index.md)
 
--   :lucide-graduation-cap:{ .lg .middle } 模型开发
-
-    ---
-
-    模型架构、训练基础、训练阶段、分布式训练、训练框架、能力评测，以及对齐安全。
-
-    [:octicons-arrow-right-24: 开始阅读](./development/index.md)
-
--   :lucide-zap:{ .lg .middle } 模型服务
+-   :lucide-landmark:{ .lg .middle } 架构
 
     ---
 
-    自回归推理、推理优化、模型压缩、分布式推理、服务化、性能评测与部署安全。
+    大模型的注意力与网络结构。
 
-    [:octicons-arrow-right-24: 开始阅读](./serving/index.md)
+    [:octicons-arrow-right-24: 开始阅读](./arch/index.md)
 
--   :lucide-layout-grid:{ .lg .middle } 模型应用
+-   :lucide-graduation-cap:{ .lg .middle } 训练
 
     ---
 
-    模型 API、提示词与上下文工程、RAG、Agent、应用评测，以及安全与治理。
+    大模型的训练范式。
 
-    [:octicons-arrow-right-24: 开始阅读](./application/index.md)
+    [:octicons-arrow-right-24: 开始阅读](./train/index.md)
+
+-   :lucide-zap:{ .lg .middle } 推理
+
+    ---
+
+    大模型的推理范式。
+
+    [:octicons-arrow-right-24: 开始阅读](./inference/index.md)
+
+-   :lucide-layout-grid:{ .lg .middle } 应用
+
+    ---
+
+    大模型的应用范式。
+
+    [:octicons-arrow-right-24: 开始阅读](./app/index.md)
+
+-   :lucide-server-cog:{ .lg .middle } 其他
+
+    ---
+
+    大模型的基建、安全等。
+
+    [:octicons-arrow-right-24: 开始阅读](./others/index.md)
 
 </div>
 

@@ -618,4 +618,4 @@ print(f"loss={loss.item():.4f}, accuracy={accuracy.item():.2%}")
 6. 检查点包含模型、优化器、调度器、随机数状态、数据位置和训练步数。
 7. 最终测试集只用于少量确认，并报告分桶结果与不确定性。
 
-当任务规模继续增大时，CNN/RNN 可以与注意力、Transformer 和预训练模型组合；大语言模型中的预训练、SFT、RL 和蒸馏见 [模型训练](../../llm/development/training/index.md)，只更新少量基座参数的 LoRA 与 QLoRA 见 [参数高效微调](../../llm/development/training/peft.md)。
+当任务规模继续增大时，CNN/RNN 可以与注意力、Transformer 和预训练模型组合；大语言模型中的预训练、SFT、RL 和蒸馏见 [模型训练](../../llm/train/index.md) ，只更新少量基座参数的 LoRA 与 QLoRA 见 [参数高效微调](../../llm/train/peft.md) 。
