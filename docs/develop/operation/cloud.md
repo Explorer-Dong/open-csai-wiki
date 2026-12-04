@@ -1,7 +1,6 @@
 ---
 title: 云服务
 icon: lucide/cloud
-status: todo
 ---
 
 很多时候我们需要一台 7*24 待命的机器托管我们的服务，鉴于本地门槛较高（场地、稳定性、安全性等），此时付费使用云服务商提供的服务是一个不错的选择。
@@ -24,29 +23,31 @@ status: todo
 
 ### 域名解析 CF DNS
 
-接入成功后，就可以进入域名栏目进行常规的域名操作。最重要的一步就是 [DNS](../../base/cs/computer-network/application-layer.md#dns-协议) 解析，即把你的域名绑定到对应的服务上（最常见的绑定到你服务器的公网 IP 地址）
+接入成功后，就可以进入域名栏目进行常规的域名操作。最重要的一步就是 [DNS](../../base/cs/computer-network/application-layer.md#dns-协议) 解析，即把你的域名绑定到对应的服务上（最常见的绑定到你服务器的公网 IP 地址）。
 
-只要域名解析时启用了 CF 的流量代理（就是在域名解析时点亮了小橙云），就可以享受 CF 提供的各种便捷服务了。是否启用流量代理的区别如下：
+如果域名解析时启用了 CF 的流量代理（就是在域名解析时点亮了小橙云），就可以享受 CF 提供的各种便捷服务了：
 
 ```mermaid
 graph LR
-  subgraph cf_on["启用 CF 代理"]
-    direction LR
-    User_on[User]
-    CF_on[CF]
-    Server_on[Server]
-    User_on -->|① DNS 查询| CF_on
-    User_on -->|② 请求被接管| CF_on -->|③ 回源| Server_on
-  end
-  subgraph cf_off["关闭 CF 代理"]
-    direction LR
+    User[User]
+    CF[CF]
+    Server[Server]
+    User -->|① DNS 查询| CF
+    User -->|② 请求被接管| CF -->|③ 回源| Server
+```
+
+如果没有启用，所有流量都会直接进入服务器：
+
+```mermaid
+graph LR
     User
     CF
     Server
     User -->|① DNS 查询| CF -.->|❌| Server
     User -->|② 直连源站| Server
-  end
 ```
+
+是否启用 CF 的流量代理取决于实际业务场景。
 
 ### 加密证书 CF SSL
 
@@ -121,34 +122,39 @@ graph LR
   DNS["DNS (CF DNS)"]
 
   subgraph static[静态资源，基于 CF]
-    direction LR
-    wiki["知识库 (CF Pages)"]
+    direction TB
+    wiki["知识库 / 博客 (CF Pages)"]
     cdn["图床 (CF R2)"]
     other_static[......]
+    wiki ~~~ cdn ~~~ other_static
   end
 
   subgraph service[动态服务，基于云服务器]
-    direction LR
+    direction TB
+    nginx[Nginx]
     api["模型服务 (New API)"]
     go["短链服务 (Link WithU)"]
+    native["原生服务 (Navite App)"]
     other_service[......]
+    nginx --> other_service & go & api & native
   end
 
   subgraph third_part[第三方服务]
-    direction LR
+    direction TB
     pay["支付系统 (ZPAY)"]
     email["邮件系统 (Resend)"]
     monitor["监控系统 (UptimeRobot)"]
     other_third[......]
+    pay ~~~ email ~~~ monitor ~~~ other_third
   end
 
-  User -->|*.example.com| DNS --> static & service
+  User -->|*.example.com| DNS --> static & nginx
 
   static <---->|较少| third_part
   service <---->|主要| third_part
 ```
 
-其中运维量最大的就是动态服务模块。笔者总结的方案是，所有的服务尽可能选择支持 Docker 部署的，然后把所有的项目全部放在同一个文件夹，好处如下：
+我们可以从 User 视角分析这个架构。User 视角只有不同的域名，背后对应两大类服务：
 
-- 便于迁移：数据搬家时，直接基于 CF R2 把数据中转到新服务器即可，前提是把服务的数据保存到子文件夹而不是  docker volume。
-- 便于管理：每个服务都本地部署并通过 Nginx 把服务反代到服务器公网的 443 端口，不仅安全而且很方便。
+- 静态资源服务：单纯依赖 Cloudflare 的托管能力，把数据上传即可，无需操心其他运维的事情。
+- 动态资源服务：依赖云服务器，需要考虑服务解析等事务，此时最佳实践就是把非 Native App 全部用容器（[Docker](./docker/container.md)、Podman 等等）部署并管理，同时数据全部 Bind Mount 到同一个文件夹。这么做非常便于运维与迁移。此外 Nginx 也可以纳入容器管理，但需要一些额外的网络配置。
