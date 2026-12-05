@@ -22,7 +22,7 @@ flowchart LR
 
 ## 应用：在 5 分钟内调用一次模型
 
-从工程视角看，开发者通常不直接操作权重，而是通过标准 HTTP 接口与模型交互。准备一个可用的 API Key（渠道选择见 [API 供应商](./app/api-provider.md) ），即可通过 OpenAI 兼容协议发送第一条请求：
+从工程视角看，开发者通常不直接操作权重，而是通过标准 HTTP 接口与模型交互。准备一个可用的 API Key，即可通过 OpenAI 兼容协议发送第一条请求：
 
 ```python
 from openai import OpenAI
@@ -45,9 +45,9 @@ print(resp.choices[0].message.content)
 
 把单次请求进一步组合起来，就形成当前常见的大模型应用形态：
 
-1. **控制输入与格式**：借助 [应用基础](./app/base.md) 中的 `Messages`、结构化输出与工具调用，让模型输出可被程序解析的数据。
-2. **引入外部知识**：当模型缺少私有或最新数据时，通过 [RAG](./app/rag.md) 检索文档片段并注入上下文。
-3. **接入自主执行**：需要跨多步操作文件、终端或外部服务时，采用 [Agent](./app/agent/index.md) 框架或直接使用 [Coding Agent](./app/forms.md) 产品。
+1. **规范模型交互**：通过 [Model API](./app/model-api.md) 中的 `Chat Completions`、`Responses` 与 `Messages` 等标准协议，管理模型请求与输出格式。
+2. **接入工具与约束**：借助 [Harness](./app/harness.md) 完成工具调度、执行与 [MCP](./app/harness.md#tool-的标准化协议) 标准化接入，由此衍生出 RAG、记忆与多 Agent 等工程能力。
+3. **构建自主智能体**：将模型与 Harness 组合为完整的 [Agent](./app/agent.md) ，让模型在工具调用循环中自主完成多步任务。
 
 ## 原理：模型能力从何而来
 

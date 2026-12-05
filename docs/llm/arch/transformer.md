@@ -203,7 +203,7 @@ $$
 
 ### 长上下文挑战与非标准路线
 
-配置文件中的 `max_position_embeddings` 仅代表输入长度上限，并不等价于模型能稳定利用全部信息。长文本评测常观察到「Lost in the Middle」现象——模型对序列首尾信息召回率高，而对中段关键事实注意力明显衰减。缓解路径除 RoPE 缩放、滑动窗口注意力 (Sliding Window Attention) 与全局-局部稀疏注意力（如 Longformer、BigBird）外，工程上常结合 PagedAttention 分页缓存与 [RAG](../app/rag.md) 外部检索协同控制上下文长度。
+配置文件中的 `max_position_embeddings` 仅代表输入长度上限，并不等价于模型能稳定利用全部信息。长文本评测常观察到「Lost in the Middle」现象——模型对序列首尾信息召回率高，而对中段关键事实注意力明显衰减。缓解路径除 RoPE 缩放、滑动窗口注意力 (Sliding Window Attention) 与全局-局部稀疏注意力（如 Longformer、BigBird）外，工程上常结合 PagedAttention 分页缓存与 RAG 外部检索协同控制上下文长度。
 
 此外，Mamba (Selective State Space Model)、RWKV 与线性注意力等非标准路线尝试消除 $O(n^2)$ 复杂度，将长序列推理推向线性复杂度；但在通用多步推理、强精确回忆与生态成熟度上，现代主流基座模型仍以 Transformer 及其稀疏/高效变体为核心。系统侧推理优化与投机解码详见 [推理优化](../inference/optimization.md) 。
 
