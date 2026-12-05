@@ -258,6 +258,7 @@ nav = [
   { "大模型" = [
     "llm/index.md",
     "llm/quick-start.md",
+    "llm/frontier-research.md",
     { "数据" = [
       "llm/data/index.md",
       "llm/data/pipeline.md",
@@ -299,12 +300,9 @@ nav = [
     ] },
     { "其他" = [
       "llm/others/index.md",
-      "llm/others/accelerator.md",
-      "llm/others/network.md",
-      "llm/others/software.md",
-      "llm/others/storage.md",
+      "llm/others/infrastructure.md",
+      "llm/others/safety-and-alignment.md",
       "llm/others/huggingface.md",
-      "llm/others/security.md",
     ] },
   ] },
   "contributing.md",
@@ -449,7 +447,7 @@ provider = "google"
 property = "G-56NDVC0D5B"
 
 [project.extra.status]
-todo = "ToDo"
+todo = "未完待续"
 
 [[project.extra.social]]
 icon = "lucide/radio-tower"

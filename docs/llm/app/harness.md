@@ -1,5 +1,6 @@
 ---
 title: Harness
+icon: material/tools
 ---
 
 2026 年初，Harness 一词火爆网络，该词在中文语境下可以理解为约束，于是就有了下面的公式：

@@ -80,7 +80,7 @@ manifest 是数据发布的入口，不应写入密钥、个人联系方式或�
 
 将 token 序列打包 (Packing) 为定长或近似定长样本时，要明确是否允许跨文档拼接、是否插入 EOS 标记，以及 loss mask 如何屏蔽 padding、提示词和无关目标。打包后的样本仍需保留映射关系，确保审计抽样时能够回溯到原始 `document_id`。
 
-数据分片需要兼顾顺序读取、并行加载与断点续训。大规模训练通常将分片清单、样本计数和内容哈希写入发布 manifest，训练框架再按 rank、worker 和 epoch 执行确定性分发。存储布局可参考 [存储系统](../others/storage.md) ，涉及模型权重或数据集拉取时还应固定 [Hugging Face](../others/huggingface.md) 的 revision。
+数据分片需要兼顾顺序读取、并行加载与断点续训。大规模训练通常将分片清单、样本计数和内容哈希写入发布 manifest，训练框架再按 rank、worker 和 epoch 执行确定性分发。存储布局可参考 [存储系统](../others/infrastructure.md#存储系统) ，涉及模型权重或数据集拉取时还应固定 [Hugging Face](../others/huggingface.md) 的 revision。
 
 ## 质量门禁与发布
 

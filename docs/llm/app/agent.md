@@ -1,5 +1,6 @@
 ---
 title: Agent
+icon: lucide/bot
 status: todo
 ---
 
