@@ -2,22 +2,23 @@
 
 
 /* ==================== 颜色 ==================== */
-[data-md-color-scheme="slate"] {
-    --md-primary-fg-color: #2e303e;
+/* 降低标题文字亮度 */
+[data-md-color-scheme="slate"] .md-typeset :is(h1, h2, h3) {
+    color: color-mix(in srgb, var(--md-default-fg-color), white 30%);
 }
 
 
 /* ==================== 文本 ==================== */
 /* 二级标题配置 */
 .md-typeset h2 {
-    /* font-weight: bold; */
-    text-align: center !important;
-    border-bottom: 1px solid #ddd;
-    /* 浅浅的下划线 */
-    padding-bottom: 0.1em;
+    /* 文字居中 */
+    /* text-align: center !important; */
+    /* 淡淡的下划线 */
+    border-bottom: 1px solid var(--md-default-fg-color--lightest);
     /* 让文字和下划线保持一定间距 */
-    margin-bottom: 0.8em;
+    padding-bottom: 0.1em;
     /* 和下面的内容拉开一些距离 */
+    margin-bottom: 0.8em;
 }
 
 /* 三级标题配置 */
