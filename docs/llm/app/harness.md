@@ -9,19 +9,41 @@ $$
 \text{Agent} = \text{Model} + \text{Harness}
 $$
 
-即：Agent 就是模型在约束下的独立个体。但无论怎样，LLM 的输出都只是文本，Harness 的最终目标都只是让 LLM 输出的文本更符合任务预期。
+即：Agent 就是模型在约束下的独立个体。
 
-## Harness 的定义
+但无论怎样，LLM 的输出都只是文本，Harness 的最终目标都只是让 LLM 输出的文本更符合任务预期。参考目前主流 Harness 的实现，我们可以将其定义为：**模型推理过程中的一套外部程序，负责循环调用 (Loop)、工具调度与执行 (Tool)、上下文管理 (Context) 以及行为控制 (Hook)**。
 
-每个人对 Harness 的理解都不同，我将其定义为：工具调度与工具执行的软件包。
+## Loop
 
-工具调用 (Tool Use) 让模型从简单的对话机器人变成了能干活的智能体。一切都要从 [一个循环](https://www.xiaohongshu.com/explore/6b01489e000000002a026075?xsec_token=ABTTN9O-sQAZ_mjPHF8LRASWysHpMMy1OpXTcjhgzAbJc=&xsec_source=pc_followed) 说起：
+与单轮的聊天不同，[循环](https://www.xiaohongshu.com/explore/6b01489e000000002a026075?xsec_token=ABTTN9O-sQAZ_mjPHF8LRASWysHpMMy1OpXTcjhgzAbJc=&xsec_source=pc_followed) 让模型能真正开始干活了：
 
 <video controls loop src="https://cdn.dwj601.cn/videos/20261204-231400-38c12ddb.mp4"></video>
 
-其核心思想就是把所有工具的接口 (Tool List) 按照模型厂商训练时定义的规范传递给 Model API。例如：工具名称、工具描述和工具参数。模型接收到这些工具信息后会输出结构化的调用信息 (Tool Calls)，Harness 会解析这些调用信息然后调用对应的工具，最后将工具的执行结果 (Observation) 拼接到 Prompt 里再次传给模型。不断循环直到模型认为可以结束了，输出最终的结果。
+其核心思想就是把所有工具的接口 (Tool List) 按照模型厂商训练时定义的规范传递给 Model API。例如：工具名称、工具描述和工具参数。模型接收到这些工具信息后会输出结构化的调用信息 (Tool Calls)，Harness 会解析这些调用信息然后调用对应的工具，最后将工具的执行结果 (Observations) 拼接到上下文里再次传给模型。不断循环直到模型认为可以结束了，输出最终的结果。
 
-围绕 Tool Use 展开的一系列工程，就变成了所谓的 Harness。例如：
+伪代码：
+
+```python
+context = [system_prompt, user_prompt, tool_list]
+while True:
+    # 模型推理
+    response = model(context)
+    context.append(response)
+
+    # 工具执行
+    if response.tool_calls:
+        for tool_call in tool_calls:
+            observation = execute(tool_call)
+            context.append(observation)
+
+    # 循环终止
+    if response.finish:
+        break
+```
+
+## Tool
+
+Tool 是 Harness 的灵魂，赋予了模型「观察世界、改变世界」的能力，让 Agent 拥有无限可能。例如：
 
 - 检索：提供一个搜索工具和网页抓取工具就变成了所谓的 Web Agent，或者高级点叫 Deep Research Agent。提供一个文本检索工具以及文档向量化就变成了所谓的检索生成增强 (Retrieval-Augmented Generation, RAG)。
 - 记忆：提供一个总结工具和一个数据入库与检索工具就变成了所谓的带有记忆的 Personal Agent。
@@ -30,9 +52,7 @@ $$
 - 多 Agent：提供一个创建多个 Agent 的工具再加上一些通信规则就是所谓的 Multi-Agent。
 - 工具管理：鉴于模型上下文有限，而工具无限，我们需要控制每次传给模型的 Tool 数量，于是就有了工具调度，比如工具搜索。
 
-再回头看 Harness 的定义，应该就很清晰了：Harness 本质就是给 Model 提供了一个工具调度和工具执行的软件包。我们将这一个整体统称为 Agent。
-
-## Tool 的生命周期
+### Tool 的生命周期
 
 一次典型的工具调用流程如下：
 
@@ -48,16 +68,11 @@ sequenceDiagram
     M->>U: Final Answer
 ```
 
-## Tool 的标准化协议
+### Tool 的标准化协议
 
-模型上下文协议 (Model Context Protocol, [MCP](https://modelcontextprotocol.io/)) 是 Anthropic 于 2024 年推出的协议 [^mcp-anthropic]，旨在标准化大模型与外部工具之间的交互方式。
+模型上下文协议 (Model Context Protocol, [MCP](https://modelcontextprotocol.io/)) 是 [Anthropic 于 2024 年推出的协议](https://www.anthropic.com/news/model-context-protocol)，旨在标准化大模型与外部工具之间的交互方式。
 
-[^mcp-anthropic]: [Introducing the Model Context Protocol
-](https://www.anthropic.com/news/model-context-protocol)
-
-### 产生背景
-
-我们先看看，最开始大家是怎么编写工具调用代码的。
+**产生背景**。我们先看看，最开始大家是怎么编写工具调用代码的。
 
 ```mermaid
 ---
@@ -117,9 +132,7 @@ graph TB
 
 所以 MCP 核心思想，就是通过一个中间件，将 $O(n\times m)$ 的集成问题优化到 $O(n + m)$。这是一种很经典的多对多集成问题，历史上已经有类似的问题与解决方案。例如 USB 接口解决了多种 PC 与多种设备的互联问题；HTTP 协议解决了多种浏览器与多种网站的数据传输问题。
 
-### 特性分析
-
-一般地，我们将 Codex、Claude Code 等工具调用方称为 MCP Client，将工具调度与执行方称为 MCP Server。除了 Tool，官方还额外定义了 Resources 和 Prompts 两类 MCP Server 侧接口，但由于用的不多，本文就不再展开，感兴趣的读者可以自行查阅文档。
+**特性分析**。一般地，我们将 Codex、Claude Code 等工具调用方称为 MCP Client，将工具调度与执行方称为 MCP Server。除了 Tool，官方还额外定义了 Resources 和 Prompts 两类 MCP Server 侧接口，但由于用的不多，本文就不再展开，感兴趣的读者可以自行查阅文档。
 
 MCP 在协议层面分为两层：
 
@@ -154,4 +167,66 @@ sequenceDiagram
         S->>C: observation
     end
     C->>S: shutdown
+```
+
+### Tool 的安全沙箱
+
+部分情况下，工具的使用是不可逆的，或者具备破坏性的，我们不希望这些行为发生在用户正在使用的宿主机上，于是就将工具的执行环境设置在沙箱中，例如临时路径、Docker 容器等等，最小化工具执行带来的不可逆损害。
+
+## Context
+
+随着模型的能力愈发强大，人们更愿意将复杂的工作交给 Agent 来完成，此外，人们希望 Agent 能够按照自己的偏好完成任务，等等诸如此类的个性化需求，催生出了 AGENTS.md、Skill、Memory 等一种以指令为载体的解决方案：
+
+- AGENTS.md：系统级、用户级、项目级指令，一般由用户自己编写。
+- Skill：某类任务的具体流程与约束，例如 PPT 制作，需要写好工作流程、工具集等等。你可以将其理解为可分发的软件包，只是分发内容从 Code 变成了 Prompt。
+- Memory：一种与用户交互过程中积累的用户偏好，例如写作风格、编码风格等等。世上仅此一份。
+
+伪代码：
+
+```diff
+context = [system_prompt, user_prompt, tool_list]
++ context.append([AGENTS.md, Skill, Memory])
+while True:
+    # 模型推理
+    response = model(context)
+    context.append(response)
+
+    # 工具执行
+    if response.tool_calls:
+        for tool_call in tool_calls:
+            observation = execute(tool_call)
+            context.append(observation)
+
+    # 循环终止
+    if response.finish:
+        break
+```
+
+## Hook
+
+前面介绍的 Tool 和 Context 决定了模型能做什么，有时人类也希望加入到这个 Loop 进而让 Agent 更好地工作。此时就可以通过 Hook 来实现。
+
+原理很简单，就在这个 Loop 加控制语句。例如：加在模型推理前后、加在工具执行前后等等。
+
+```diff
+context = [system_prompt, user_prompt, tool_list]
+context.append([AGENTS.md, Skill, Memory])
+while True:
+    # 模型推理
++   hook.before_model(context)  # 上下文压缩、提示词注入等等
+    response = model(context)
++   hook.after_model(response)  # 安全审查、记忆更新等等
+    context.append(response)
+
+    # 工具执行
+    if response.tool_calls:
+        for tool_call in tool_calls:
++           hook.before_tool_exec(tool_call)  # 权限审查、参数校验等等
+            observation = execute(tool_call)
++           hook.after_tool_exec(observation)  # 输出截断、代码格式化等等
+            context.append(observation)
+
+    # 循环终止
+    if response.finish:
+        break
 ```

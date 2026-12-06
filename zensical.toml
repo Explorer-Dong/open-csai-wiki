@@ -294,8 +294,8 @@ nav = [
     ] },
     { "应用" = [
       "llm/app/index.md",
-      "llm/app/model-api.md",
       "llm/app/harness.md",
+      "llm/app/model-api.md",
       "llm/app/agent.md",
     ] },
     { "其他" = [
@@ -410,6 +410,8 @@ permalink = true
 toc_depth = 3
 slugify = { kwds = { case = "lower" } }
 [project.markdown_extensions.pymdownx.snippets]
+base_path = ["."]
+check_paths = true
 [project.markdown_extensions.pymdownx.quotes]
 callouts = true
 [project.markdown_extensions.pymdownx.tabbed]
