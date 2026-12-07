@@ -18,6 +18,9 @@ PROMPT = f"\001{BOLD}{BLUE}\002❯\001{RESET}\002 " if readline else f"{BOLD}{BL
 def separator() -> str:
     return f"{DIM}{'─' * min(shutil.get_terminal_size().columns, 80)}{RESET}"
 
+# =========================
+# Model
+# =========================
 
 def call_model(system_prompt: str, messages: list[dict]) -> dict:
     request = urllib.request.Request(
@@ -40,6 +43,9 @@ def call_model(system_prompt: str, messages: list[dict]) -> dict:
     response = urllib.request.urlopen(request)
     return json.loads(response.read())
 
+# =========================
+# Harness
+# =========================
 
 def register_tools() -> list[dict]:
     return [
@@ -117,21 +123,16 @@ def execute_tools(tool_name: str, tool_args: dict) -> str:
             observation = str(e)
         return observation
 
-    def calculator(args: dict) -> str:
-        try:
-            observation = str(eval(args["expression"]))
-        except Exception as e:
-            observation = str(e)
-        return observation
-
     call_fn = {
         "web_search": web_search,
         "web_fetch": web_fetch,
-        "calculator": calculator,
     }
 
     return call_fn[tool_name](tool_args)
 
+# =========================
+# Agent = Model + Harness
+# =========================
 
 def main():
     print(f"{BOLD}Web Agent{RESET} | {DIM}DeepSeek API{RESET}")
