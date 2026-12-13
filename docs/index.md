@@ -6,6 +6,10 @@ title: 首页
     一个围绕计算机与人工智能的知识库
 </p>
 
+<p align="center">
+    谨遵 <b>把书读薄</b> 的宗旨，用尽可能少的文字，解释尽可能多的概念
+</p>
+
 ![](./assets/images/wiki-cover-image.jpg)
 
 <p align="center" style="font-size: 1.5em; font-weight: bold;">
@@ -18,7 +22,7 @@ title: 首页
 
     ---
 
-    数学、人工智能、计算机等基础知识。
+    人工智能、计算机、数学等基础理论知识
 
     [:octicons-arrow-right-24: 开始阅读](./base/index.md)
 
@@ -26,7 +30,7 @@ title: 首页
 
     ---
 
-    数据结构、动态规划、图论等经典算法。
+    数据结构、动态规划、图论等经典编程算法
 
     [:octicons-arrow-right-24: 开始阅读](./ds-and-algo/index.md)
 
@@ -34,7 +38,7 @@ title: 首页
 
     ---
 
-    前端、后端、运维等开发方法。
+    前后端开发、网络运维等真实软件工程。
 
     [:octicons-arrow-right-24: 开始阅读](./develop/index.md)
 
@@ -42,7 +46,7 @@ title: 首页
 
     ---
 
-    模型架构、模型训练、模型应用等前沿内容。
+    模型研发、模型应用等前沿 AI 研究。
 
     [:octicons-arrow-right-24: 开始阅读](./llm/index.md)
 
