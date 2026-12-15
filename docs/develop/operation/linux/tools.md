@@ -3,6 +3,8 @@ title: 常用工具
 icon: material/tools
 ---
 
+本文首先介绍 Linux 中的软件管理工具，然后介绍常见的工具及其用法。
+
 ## 软件管理器 apt
 
 apt (advanced package tool) 是 Ubuntu/Debian 自带的软件管理工具。
@@ -29,11 +31,9 @@ apt remove <package_name>
 # 编辑 apt 源文件
 vim /etc/apt/sources.list.d/ubuntu.sources
 
-# 将 URIs: http://archive.ubuntu.com/ubuntu/ 修改为
-URIs: https://mirrors.tuna.tsinghua.edu.cn/ubuntu
-
-# 将 URIs: http://security.ubuntu.com/ubuntu 也改为
-URIs: https://mirrors.tuna.tsinghua.edu.cn/ubuntu
+# 替换域名
+# 将 archive.ubuntu.com 替换为 mirrors.ustc.edu.cn
+# 将 security.ubuntu.com 也替换为 mirrors.ustc.edu.cn
 
 # 退出编辑后刷新配置
 apt update

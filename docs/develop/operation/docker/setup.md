@@ -9,56 +9,94 @@ Docker 分 Docker Engine (Docker CE) 和 Docker Desktop 两种，前者为 CLI�
 
 ### Docker for Windows
 
-> [!note]
->
-> Windows 只能安装图形化 Docker，即 Docker Desktop，本质还是跑在 Linux 上，所以需要预先安装 WSL。
+安装前提：
+
+- 安装盘至少还有 50GB 空间。
+- 系统至少为 Windows 10 2004 及以上，或 Windows 11。
 
 安装步骤：
 
-1. 安装 [WSL](../wsl2.md#安装-wsl)；
-2. 进入 [Docker](https://www.docker.com/) 官网，下载 Docker Desktop for Windows；
+1. 安装 [WSL](../wsl2.md#安装-wsl)（Docker 中的容器运行依赖 Linux 内核）。
+2. 安装 [Docker Desktop for Windows](https://www.docker.com/)。
 3. 运行安装程序，过程中会提示启用 WSL2 功能，确保勾选该选项。
-
-注意事项：
-
-- 建议为安装盘预留 50GB 以上的空间；
-- 首次启动可能需要重启计算机；
-- 确保 Windows 10 版本在 2004 及以上，或 Windows 11；
-- 如果希望迁移 Docker 的 WSL 系统镜像，可以进入：设置 >> 资源 >> 高级，修改镜像的存储位置。
 
 安装成功后启动 Docker Desktop 就可以使用 Docker CLI 执行所有的 Docker 命令了，当然也可以利用 Docker Desktop 进行可视化操作。
 
-> [!note] 在 WSL 中使用 Windows 的 Docker
+> [!note] 在 Linux 发行版中使用 Windows 的 Docker
 >
-> 只需要在 Settings >> Resources >> WSL integration 中勾选对应的 Linux 发行版即可：
+> 如果你有在 Linux 发行版中使用 Docker 的需求，只需要在 Settings >> Resources >> WSL integration 中勾选对应的 Linux 发行版即可：
 >
 > ![在 Settings >> Resources >> WSL integration 中勾选对应的 Linux 发行版](https://cdn.dwj601.cn/images/20260408113001728.png)
 
 ### Docker for Ubuntu
 
-```bash
-# Add Docker's official GPG key
-sudo apt update
-sudo apt install ca-certificates curl
-sudo install -m 0755 -d /etc/apt/keyrings
-sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
-sudo chmod a+r /etc/apt/keyrings/docker.asc
+=== "官方源"
 
-# Add the repository to Apt sources
-sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
-Types: deb
-URIs: https://download.docker.com/linux/ubuntu
-Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
-Components: stable
-Architectures: $(dpkg --print-architecture)
-Signed-By: /etc/apt/keyrings/docker.asc
-EOF
+    ```bash
+    # 添加 Docker GPG key
+    sudo apt update
+    sudo apt install ca-certificates curl
+    sudo install -m 0755 -d /etc/apt/keyrings
+    sudo curl \
+        -fsSL https://download.docker.com/linux/ubuntu/gpg \
+        -o /etc/apt/keyrings/docker.asc
+    sudo chmod a+r /etc/apt/keyrings/docker.asc
 
-sudo apt update
+    # 注册下载源
+    sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+    Types: deb
+    URIs: https://download.docker.com/linux/ubuntu
+    Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+    Components: stable
+    Architectures: $(dpkg --print-architecture)
+    Signed-By: /etc/apt/keyrings/docker.asc
+    EOF
 
-# 安装
-sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
-```
+    # 更新配置
+    sudo apt update
+
+    # 安装
+    sudo apt install \
+        docker-ce \
+        docker-ce-cli \
+        containerd.io \
+        docker-buildx-plugin \
+        docker-compose-plugin -y
+    ```
+
+=== "国内源"
+
+    ```bash
+    # 添加 Docker GPG key
+    sudo apt update
+    sudo apt install ca-certificates curl
+    sudo install -m 0755 -d /etc/apt/keyrings
+    sudo curl \
+        -fsSL https://mirrors.ustc.edu.cn/docker-ce/linux/ubuntu/gpg \
+        -o /etc/apt/keyrings/docker.asc
+    sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+    # 注册下载源
+    sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+    Types: deb
+    URIs: https://mirrors.ustc.edu.cn/docker-ce/linux/ubuntu
+    Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+    Components: stable
+    Architectures: $(dpkg --print-architecture)
+    Signed-By: /etc/apt/keyrings/docker.asc
+    EOF
+
+    # 更新配置
+    sudo apt update
+
+    # 安装
+    sudo apt install \
+        docker-ce \
+        docker-ce-cli \
+        containerd.io \
+        docker-buildx-plugin \
+        docker-compose-plugin -y
+    ```
 
 ### 验证安装
 
@@ -87,6 +125,7 @@ sudo docker run hello-world
 ```json
 {
   "registry-mirrors": [
+    "https://docker.1ms.run",
     "https://docker.1panel.live",
     "https://docker.m.daocloud.io"
   ],
