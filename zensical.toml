@@ -6,6 +6,7 @@ repo_url = "https://github.com/Explorer-Dong/open-csai-wiki"
 repo_name = "Open CS/AI Wiki"
 edit_uri = "edit/main/docs/"
 copyright = "&copy; 2026 Open CS/AI Wiki Team."
+use_directory_urls = false
 extra_javascript = [
   "https://registry.npmmirror.com/katex/0.16.21/files/dist/katex.min.js",
   "https://registry.npmmirror.com/katex/0.16.21/files/dist/contrib/auto-render.min.js",
@@ -257,7 +258,6 @@ nav = [
   ] },
   { "大模型" = [
     "llm/index.md",
-    "llm/quick-start.md",
     "llm/frontier-research.md",
     { "数据" = [
       "llm/data/index.md",
@@ -452,19 +452,9 @@ property = "G-56NDVC0D5B"
 todo = "未完待续"
 
 [[project.extra.social]]
-icon = "lucide/radio-tower"
-link = "https://stats.uptimerobot.com/uDFPc6P9Xc/802518309"
-name = "站点状态"
-
-[[project.extra.social]]
-icon = "lucide/lightbulb"
-link = "https://www.dwj601.cn/"
-name = "站长主页"
-
-[[project.extra.social]]
 icon = "lucide/clover"
 link = "https://blog.dwj601.cn/"
-name = "站长博客"
+name = "站长的生活博客"
 
 # [project.extra.ads]
 # enabled = true
