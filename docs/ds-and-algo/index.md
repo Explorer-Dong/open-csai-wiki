@@ -42,16 +42,16 @@ graph TB
     base --> ds & math --> g --> dp & string & geo --> template --> lanqiao_cup
 
     %% 跳转链接
-    click base "./topic/base.html"
-    click ds "./topic/ds.html"
-    click dp "./topic/dp.html"
-    click geo "./topic/geometry.html"
-    click string "./topic/string.html"
-    click g "./topic/graph.html"
-    click math "./topic/math.html"
-    click template_cpp "./templates.html"
-    click template_py "./templates-py.html"
-    click lanqiao_cup "./lan-qiao-cup/index.html"
+    click base "./topic/base/"
+    click ds "./topic/ds/"
+    click dp "./topic/dp/"
+    click geo "./topic/geometry/"
+    click string "./topic/string/"
+    click g "./topic/graph/"
+    click math "./topic/math/"
+    click template_cpp "./templates/"
+    click template_py "./templates-py/"
+    click lanqiao_cup "./lan-qiao-cup/"
 ```
 
 <details>

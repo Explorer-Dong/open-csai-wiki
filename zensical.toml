@@ -6,7 +6,6 @@ repo_url = "https://github.com/Explorer-Dong/open-csai-wiki"
 repo_name = "Open CS/AI Wiki"
 edit_uri = "edit/main/docs/"
 copyright = "&copy; 2026 Open CS/AI Wiki Team."
-use_directory_urls = false
 extra_javascript = [
   "https://registry.npmmirror.com/katex/0.16.21/files/dist/katex.min.js",
   "https://registry.npmmirror.com/katex/0.16.21/files/dist/contrib/auto-render.min.js",
