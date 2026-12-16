@@ -84,7 +84,7 @@ graph LR
 
 ### 服务管理 Docker Compose
 
-连接上云服务器后就可以部署自己的应用了。笔者习惯使用 [docker compose](./docker/index.md) 部署应用同时把数据保存在项目目录而非 docker volume，因为这方便管理和快速迁移。代价就是需要把应用打包到 docker hub 之类的软件平台，读者可以选择自己熟悉的方式部署应用。
+连接上云服务器后就可以部署自己的应用了。笔者习惯使用 [docker compose](./docker/container.md#多容器编排) 部署应用同时把数据保存在项目目录而非 docker volume，因为这方便管理和快速迁移。代价就是需要把应用打包到 docker hub 之类的软件平台，读者可以选择自己熟悉的方式部署应用。
 
 ### 网关管理 Nginx
 
@@ -94,11 +94,11 @@ graph LR
 
 ## 第三方服务
 
-### 状态监控
+### 状态监控服务
 
 UptimeRobot
 
-### 日志服务
+### 邮箱服务
 
 Resend
 
@@ -121,29 +121,29 @@ graph LR
   User
   DNS["DNS (CF DNS)"]
 
-  subgraph static[静态资源，基于 CF]
+  subgraph static[静态资源（基于 CF）]
     direction TB
-    wiki["知识库 / 博客 (CF Pages)"]
-    cdn["图床 (CF R2)"]
+    wiki[博客]
+    cdn[图床]
     other_static[......]
     wiki ~~~ cdn ~~~ other_static
   end
 
-  subgraph service[动态服务，基于云服务器]
+  subgraph service[动态服务（基于云服务器）]
     direction TB
     nginx[Nginx]
-    api["模型服务 (New API)"]
-    go["短链服务 (Link WithU)"]
-    native["原生服务 (Navite App)"]
+    api[模型网关服务]
+    go[短链服务]
+    native[原生服务]
     other_service[......]
     nginx --> other_service & go & api & native
   end
 
   subgraph third_part[第三方服务]
     direction TB
-    pay["支付系统 (ZPAY)"]
-    email["邮件系统 (Resend)"]
-    monitor["监控系统 (UptimeRobot)"]
+    pay[支付服务]
+    email[邮件服务]
+    monitor[状态监控服务]
     other_third[......]
     pay ~~~ email ~~~ monitor ~~~ other_third
   end
@@ -151,10 +151,10 @@ graph LR
   User -->|*.example.com| DNS --> static & nginx
 
   static <---->|较少| third_part
-  service <---->|主要| third_part
+  service <---->|较多| third_part
 ```
 
 我们可以从 User 视角分析这个架构。User 视角只有不同的域名，背后对应两大类服务：
 
 - 静态资源服务：单纯依赖 Cloudflare 的托管能力，把数据上传即可，无需操心其他运维的事情。
-- 动态资源服务：依赖云服务器，需要考虑服务解析等事务，此时最佳实践就是把非 Native App 全部用容器（[Docker](./docker/container.md)、Podman 等等）部署并管理，同时数据全部 Bind Mount 到同一个文件夹。这么做非常便于运维与迁移。此外 Nginx 也可以纳入容器管理，但需要一些额外的网络配置。
+- 动态资源服务：依赖云服务器，需要考虑服务解析等事务，此时最佳实践就是把非 Native App 全部用容器（例如 [Docker](./docker/container.md)、Podman 等等）部署并管理，同时数据全部 Bind Mount 到同一个文件夹。这么做非常便于运维与迁移。此外 Nginx 也可以纳入容器管理，但需要一些额外的网络配置。
