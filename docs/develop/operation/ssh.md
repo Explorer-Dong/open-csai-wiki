@@ -93,11 +93,9 @@ Host MyServer                          # 远程名称（自定义）
 `/etc/ssh/sshd_config` 可以用来配置服务端的 ssh 逻辑，例如：
 
 ```bash
-# 禁用密码登录
-PasswordAuthentication no
-
-# 指定 SSH 端口（默认 22）
-Port 7788
+PerSourceMaxStartups 5     # 单 IP 的最大连接数（防爆破）
+PasswordAuthentication no  # 关闭密码登录
+Port 7788                  # 指定 SSH 端口（默认 22）
 ```
 
 修改配置后需要重启服务端的 ssh 守护进程：
@@ -111,17 +109,19 @@ systemctl restart ssh.socket
 
 ### private key are too open
 
-如果你的私钥不是通过 `ssh-gen` 工具生成的，请确保私钥文件的权限为 400 或 600，否则 ssh 会因为私钥权限过高而主动忽略它，警告如下：
+报错现象：
 
 ```bash
-Permissions 0644 for '<your_private_key>' are too open,
+Permissions 0644 for '<your_private_key>/<your_config_file>' are too open,
 It is required that your private key files are not accessible by others.
 This private key will be ignored,
 load key "<your_private_key>": bad permisions
 Permission denied (publickey)
 ```
 
-解决方案是调整私钥的权限：
+报错原因：私钥文件或 config 配置文件权限过高，只允许 400 或 600。
+
+解决方案：调整文件权限
 
 === "Linux"
 
@@ -144,7 +144,3 @@ Permission denied (publickey)
     # 仅赋予当前用户完全控制权限
     icacls $path /grant "${env:username}:(F)"
     ```
-
-> [!note]
->
-> 该方案对 ssh config 文件同样奏效。
