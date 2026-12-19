@@ -24,13 +24,13 @@ status: todo
 - 多借鉴其他领域的方法，迁移到 LLM 领域使用。例如信息论领域、生物学进化领域。
 - 多从高维的理论角度思考问题，比如把问题先抽象为某个数学问题。
 - 做一个问题的时候，先找找这个问题是不是一个经典问题，避免重复造轮子。比如 tool use 场景下，大量 tool 侵占上下文时，如何选择合适的 tool 作为上下文，本质上是一个多标签分类问题。
-- 带着目标读论文，即：汇报时要有一条主线，不能只有论文的思想，还要有自己的思想。
+- 汇报时要有一条主线，不能只有论文的思想，还要有自己的思想。
 - 先铺垫，讲大框架，然后每个文献分别对应哪个分类方法，然后深入讲解，特别注重 formulation 的部分。
 - 重点讲清楚问题以及作者怎么解决这些问题的。
 
 ## Technical Report
 
-### [ZGCA ZGCM-1 Technical Report] ZGCM-1: A Fully Open and Extremely Efficient Foundation Model for Math and Agentic Search
+[ZGCA ZGCM-1 Technical Report] **ZGCM-1: A Fully Open and Extremely Efficient Foundation Model for Math and Agentic Search**
 
 Background：模型训练全过程没有一个工作是完整介绍的。
 
@@ -51,9 +51,9 @@ Thought：
 1. 评估环节中，Agentic benchmark 采用了 WebWalkerQA、BrowseComp 和 GAIA text-only。我们后续研究 agent 也可以采用这几个 benchmark。
 2. 评估环节中，WebWalkerQA、BrowseComp 和 GAIA text-only 作者说明了除了 WebDancer 以外，别的 baseline 都摘自网络数据，那么后续做实验的时候就可以引用这篇论文然后直接用那些数据即可。
 
-## Data
+## 数据
 
-### [NeurIPS 26'] AGENTABSTAIN: Do LLM Agents Know When Not to Act?
+[NeurIPS 26] **AGENTABSTAIN: Do LLM Agents Know When Not to Act?**
 
 Background：模型应当主动放弃无法完成的任务。
 
@@ -71,7 +71,7 @@ Thought：
 1. 所谓的 Abstain 与之前很火的幻觉其实是一个东西，只不过从 QA 场景下模型不应该乱说，演化到 Agent 场景下模型不应该乱做。作者没有给出合适的方法来解决这个问题，那我们是不是就可以基于这个 benchmark 做一些刷榜工作呢？常规刷榜方法无非：数据合成 + 后训练、GRPO 魔改、甚至 training-free 的 Agent。
 2. 另外这篇论文核心点是形式化了一个新问题并构造了对应的 benchmark，这个构造 benchmark 的方法非常值得学习。首先是能把失败情况划分为多个子故障类别，后面能通过统计结果说明数据集的分布是均匀的（这一点非常重要，也非常常见，很多高质量 benchmark 都有这种前置的子类别划分和后续的数据分布验证。AgentAbstain 就是把应当放弃的任务分为了 8 个子类，并将 8 个子类划分为了 Agent 能根据用户 Query 就放弃的 Pre-execution 大类，以及 Agent 能在运行过程中根据和环境的交互结果再放弃的 Runtime 大类）。另外是提出了 Scale 数据集的方法，从而说明这个数据集可以进行规模化扩展的（AbstainGen 把数据对生成抽象为了三个子步骤：首先让模型生成 Agent 环境，主要是 Agent 运行所需的工具并抽象为 MCP；接着是让模型生成对应环境下的任务对，一个理想任务，一个轻微扰动的任务；最后是让另一个模型验证上述过程）。
 
-### [NeurIPS 26'] Fisher-R1: Training LLM Agents for Reliable Hypothesis Testing
+[NeurIPS 26] **Fisher-R1: Training LLM Agents for Reliable Hypothesis Testing**
 
 Background：目前 Agent 会选择错误的统计分析方法，看上去分析得头头是道，但其实得到是错误的分析结论。此外这列任务由于涉及到隐私问题，对本地可部署的小型模型需求较大。
 
@@ -95,7 +95,7 @@ Thought：这篇论文的技术手段非常主流：发现模型的能力缺陷�
 2. 关于训练集的合成。可以学习这篇论文的笛卡尔积思路，把一个任务的多个环节拆开，用 LLM 合成多环节的模板（然后人工检查），然后直接基于模板实例化各个环节的每种取值，就可以根据乘法原理就能得到数量和分布上都比较丰富的训练集，并且其中只有模板环节有昂贵资源投入（LLM + 人工），后续的实例化以及实例的运行和标签的获取都只需要执行程序就行。
 3. 最后，加一个 benchmark 和训练集的相关性分析图，就能说明后训练对模型能力的提升来自泛化而不是过拟合。
 
-### [NeurIPS 26'] On Data Engineering for Scaling LLM Terminal Capabilities
+[NeurIPS 26] **On Data Engineering for Scaling LLM Terminal Capabilities**
 
 Background：如何提升智能体在终端任务上的能力？
 
@@ -121,7 +121,7 @@ Thought：
     1. 针对特定任务类型合成训练集时，一定要特别强调训练集和评测集的分布是不一致的，才能证明模型获得了 OOD 的泛化能力，Fisher-R1 这一点就做的很好，直接把训练集和评测集的 embedding 分布可视化出来，非常直观。
     2. 针对特定领域进行数据合成和后训练时，最好还是保证至少有两个评测集，进一步降低 benchmark overfitting 的嫌疑。
 
-### [NeurIPS 25'] WebDancer: Towards Autonomous Information Seeking Agency
+[NeurIPS 25] **WebDancer: Towards Autonomous Information Seeking Agency**
   
 Background：DeepResearch Agent
 
@@ -147,30 +147,37 @@ Thought：本文最值得学习的地方是其数据合成策略。按照 Method
 
 最后的一点关于数据的思考是，这篇论文主要聚焦于「简短 Query 和简短 Answer」的 Deep Research 场景，所以可以相对轻松地得到 verifiable 的 answer，也就可以很丝滑地推进到后续的 Rejection sampling 和 Outcome reward RL，但是很多任务其实很难得到这种可验证的非黑即白的结果。比如：很多偏主观的任务该怎么造数据呢（比如依赖用户画像的场景）？就算是客观，如果解集是有限但很大或者无限的，又该怎么造数据呢（比如人类可读性等没有量纲的场景）？
 
-## Architecture
+## 架构
 
-## Training
+## 训练
 
-## Inference
+## 推理
 
-### [ICLR 26'] SLA: Beyond Sparsity in Diffusion Transformers via Fine-Tunable Sparse-Linear Attention
+[ICLR 26] **SLA: Beyond Sparsity in Diffusion Transformers via Fine-Tunable Sparse-Linear Attention**
 
-- Background：视频生成模型推理加速，针对 ViT 中的 attention 部分
-- Motivation：
+Background：视频生成模型推理加速，针对 ViT 中的 attention 部分
+
+Motivation：
+
 - Observation 1：根据注意力的均值和百分之一均值，可以将 Wan2.1-1.3B 的注意力划分为约 8% 高取值注意力、约 47% 中等取值注意力和约 45% 低取值注意力。
 - Observation 2：相较于 Full Attention，忽略低取值注意力带来的误差可以忽略不计，而如果同时忽略低取值注意力和中等取值注意力，将会带来极高的误差。
 - Observation 3：高取值注意力的秩非常接近 Full Attention 的秩，而低取值注意力+中等取值注意力的秩接近 0。
-- Method：
+
+Method：
+
 - 对于高取值注意力，使用稀疏注意力计算（溯源：Observation 1）；对于中等取值注意力，使用线性注意力（本质是低秩注意力）计算（溯源：Observation 3）；对于低取值注意力，直接忽略（溯源：Observation 2）。
 - 最终的注意力为稀疏注意力 + 线性注意力的投影。其中对线性注意力进行投影（需要少量微调来学习这个投影）是为了降低两类注意力的分布差异带来的影响。
-- Result：将 Full Attention 替换为 SLA 后，在视频生成任务中，使用 20K 个 480P 5s 的视频微调过的 Wan2.1-1.3B 输出的视频质量几乎等于原始模型，注意力部分的计算量降低为原来的约 5%，使用 ImageNet 在 512*512 分辨率下微调过的 LightningDiT-1B 输出的图像质量几乎等于原始模型，注意力部分的计算量降低为原来的约 13%。综合有效性与高效性，显著强于其它方法。
-- Thought：很多论文从 challenge / problem 过渡到 method 只有 introduction 中寥寥几句大而空的文字描述，虽然方法确实表现出了良好的性能，但对于读者构思自己的 idea 其实帮助有限。很多时候，我更想知道，作者为什么会提出这个方法来解决问题，这篇论文做出了良好的示范。method 能高度凝练为一句话，但这句话的每个部分都与 motivation 中的 3 个 observation 一一对应。这给我带来了两个启发：
+
+Result：将 Full Attention 替换为 SLA 后，在视频生成任务中，使用 20K 个 480P 5s 的视频微调过的 Wan2.1-1.3B 输出的视频质量几乎等于原始模型，注意力部分的计算量降低为原来的约 5%，使用 ImageNet 在 512*512 分辨率下微调过的 LightningDiT-1B 输出的图像质量几乎等于原始模型，注意力部分的计算量降低为原来的约 13%。综合有效性与高效性，显著强于其它方法。
+
+Thought：很多论文从 challenge / problem 过渡到 method 只有 introduction 中寥寥几句大而空的文字描述，虽然方法确实表现出了良好的性能，但对于读者构思自己的 idea 其实帮助有限。很多时候，我更想知道，作者为什么会提出这个方法来解决问题，这篇论文做出了良好的示范。method 能高度凝练为一句话，但这句话的每个部分都与 motivation 中的 3 个 observation 一一对应。这给我带来了两个启发：
+
 - 论文写作策略上：problem 和 challenge 谁都会写，模仿研究相同问题的论文即可，但从问题过渡到方法的 motivation 部分往往最能体现一篇论文是否立得住脚（是否 solid），也最能体现一个 researcher 的学术 taste。
 - idea 形成策略上：很多时候空想是没有意义的，我们需要有足够多的 observation。这篇论文是偏底层一点的 infra 创新，所以 observation 来自 model；而对于偏应用的 agent，observation 更多则来自 trajectory。所以我们可以多分析 agent 在各个 task 上 rollout 出来的 trajectory，来尝试获得一些 motivation。
 
-## Application
+## 应用
 
-### [WWW 26'] DeepAgent: A General Reasoning Agent with Scalable Toolsets
+[WWW 26] **DeepAgent: A General Reasoning Agent with Scalable Toolsets**
 
 Background：大模型面对大量工具难以选择有效工具完成任务。
 
