@@ -34,7 +34,7 @@ ls
 pwd
 ```
 
-## 打印当前用户名
+## 打印当前用户名 whoami
 
 ```bash
 whoami
@@ -117,6 +117,25 @@ cat [option] <source>
 ```
 
 `-n` 或 `--number` 表示将 source 中的内容打印出来的同时带上行号。也可以配合输出重定位符号 `>` 将信息输出到文件中。例如 `cat -n a.txt > b.txt` 表示将 a.txt 文件中的内容带上行号输出到 b.txt 文件中。
+
+## 统计 wc
+
+```bash
+# 统计行数
+wc -l <file>
+```
+
+## 编辑 sed
+
+常用来打印指定行数据：
+
+```bash
+# 打印第 n 行
+sed -n "np" <file>
+
+# 打印第 i 到 j 行
+sed -n "i,jp" <file>
+```
 
 ## 分页查看 more
 

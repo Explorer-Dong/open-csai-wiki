@@ -421,3 +421,13 @@ curl -f <url>
 # 发送带自定义请求头的请求
 curl -H "Authorization: Bearer <token>" <url>
 ```
+
+## 时区修改 timedatectl
+
+```bash
+# 修改系统时区
+sudo timedatectl set-timezone Asia/Singapore
+
+# 查看系统时区
+timedatectl
+```
